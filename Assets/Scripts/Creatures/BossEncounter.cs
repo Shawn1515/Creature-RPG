@@ -13,6 +13,7 @@ public class BossEncounter : MonoBehaviour
     [Header("Unlock")]
     public CreatureData unlockedCreature;
     public CreatureSpawnPoint[] areaSpawnPoints;
+    public int bossID;
 
     private CreatureInstance bossCreature;
     private PlayerMovement playerMovement;
@@ -47,6 +48,7 @@ public class BossEncounter : MonoBehaviour
             return;
 
         defeated = true;
+        BossProgressManager.Instance.DefeatBoss(bossID);
 
         Debug.Log("BOSS DEFEATED: " + creatureSpecies.creatureName);
         Debug.Log("Spawn points assigned: " + areaSpawnPoints.Length);

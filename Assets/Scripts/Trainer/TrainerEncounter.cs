@@ -11,6 +11,9 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
     [Header("Trainer Reset")]
     public float resetDistance = 100f;
 
+    [Header("Final Trainer")]
+    public bool isFinalTrainer;
+
     private Vector3 originalPosition;
     private Vector3 lastPlayerPosition;
 
@@ -46,7 +49,7 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
 
     private void Update()
     {
-        if (!defeated || player == null)
+        if (isFinalTrainer || !defeated || player == null)
             return;
 
         if (GameManager.Instance.CurrentState != GameState.Exploration)
@@ -55,7 +58,6 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
         Vector3 currentPosition = player.position;
         Vector3 previousPosition = lastPlayerPosition;
 
-        // Ignore vertical movement.
         currentPosition.y = 0f;
         previousPosition.y = 0f;
 
@@ -84,33 +86,36 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (interactor == null)
+        if (interactor == null) {
             return;
-
+        }
         interactor.LockInteraction();
         FacePlayer();
-
+        if (isFinalTrainer && !BossProgressManager.Instance.AllBossesDefeated)
+        {
+            interactor.UnlockInteraction();
+            DialogueUI.Instance.StartDialogue(
+                trainer.introDialogue,
+                trainer.trainerName,
+                false
+            );
+            return;
+        }
         if (defeated)
         {
             interactor.UnlockInteraction();
-
             DialogueUI.Instance.StartDialogue(
                 trainer.defeatDialogue,
                 trainer.trainerName,
                 false
             );
-
             return;
         }
-
-        // Heal the trainer's creatures before battle.
         foreach (CreatureInstance creature in party)
         {
             creature.HealFull();
         }
-
         DialogueUI.Instance.SetPendingTrainer(this);
-
         DialogueUI.Instance.StartDialogue(
             trainer.introDialogue,
             trainer.trainerName,

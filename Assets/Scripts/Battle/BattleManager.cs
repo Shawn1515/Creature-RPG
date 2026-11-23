@@ -740,16 +740,36 @@ public class BattleManager : MonoBehaviour
     {
         currentTrainer.MarkDefeated();
 
-        DialogueUI.Instance.SetOnFinished(Celebrate.Instance.CelebrateAnimation);
-
         List<string> list = new List<string>(currentTrainer.trainer.defeatDialogue);
         list.Add("Take " + currentTrainer.trainer.rewardMoney + " coins as your reward.");
+
         string[] defeatDialogue = list.ToArray();
+
         MoneyManager.Instance.AddMoney(currentTrainer.trainer.rewardMoney);
 
+        if (currentTrainer.isFinalTrainer)
+        {
+            DialogueUI.Instance.SetOnFinished(() =>
+            {
+                Celebrate.Instance.CelebrateAnimation();
+                GameWon();
+            });
+        }
+        else
+        {
+            DialogueUI.Instance.SetOnFinished(Celebrate.Instance.CelebrateAnimation);
+        }
+
         DialogueUI.Instance.StartDialogue(
-            defeatDialogue, currentTrainer.trainer.trainerName, true
+            defeatDialogue,
+            currentTrainer.trainer.trainerName,
+            true
         );
+    }
+    
+    private void GameWon()
+    {
+        Debug.Log("GAME COMPLETED!");
     }
 
     void PlayerEffect()
