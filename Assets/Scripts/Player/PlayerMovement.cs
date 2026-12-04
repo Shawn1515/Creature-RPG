@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
@@ -8,6 +9,13 @@ public class PlayerMovement : MonoBehaviour
     public float rotationSpeed = 12f;
     public float jumpHeight = 1.5f;
     public float gravity = -25f;
+
+    [Header("Swimming")]
+    public float swimmingGravity = -5f;
+    public float swimmingWalkSpeed = 3.5f;
+    public float swimmingSprintSpeed = 5f;
+    public float swimmingJumpHeight = 0.3f;
+
     public Transform cameraTransform;
     public Transform playerModel;
 
@@ -15,6 +23,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 velocity;
     private bool isGrounded;
     private bool isMoving;
+    private bool isSwimming;
 
     public bool IsGrounded => isGrounded;
     public bool IsMoving => isMoving;
@@ -32,7 +41,20 @@ public class PlayerMovement : MonoBehaviour
         {
             return;
         }
-        float moveSpeed = Input.GetKey(KeyCode.LeftShift) ? sprintSpeed : walkSpeed;
+
+        float currentGravity = isSwimming ? swimmingGravity : gravity;
+
+        float moveSpeed;
+
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            moveSpeed = isSwimming ? swimmingSprintSpeed : sprintSpeed;
+        }
+        else
+        {
+            moveSpeed = isSwimming ? swimmingWalkSpeed : walkSpeed;
+        }
+
         isGrounded = controller.isGrounded;
 
         if (isGrounded && velocity.y < 0)
@@ -50,13 +72,14 @@ public class PlayerMovement : MonoBehaviour
         if (input.magnitude >= 0.1f)
         {
             isMoving = true;
+
             float targetAngle =
                 Mathf.Atan2(input.x, input.z) * Mathf.Rad2Deg +
                 cameraTransform.eulerAngles.y;
 
             Vector3 direction =
                 Quaternion.Euler(0, targetAngle, 0) * Vector3.forward;
-            
+
             Quaternion targetRotation =
                 Quaternion.LookRotation(direction);
 
@@ -74,25 +97,39 @@ public class PlayerMovement : MonoBehaviour
             isMoving = false;
         }
 
+        float currentJumpHeight = isSwimming
+            ? swimmingJumpHeight
+            : jumpHeight;
+
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
-            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            velocity.y = Mathf.Sqrt(
+                currentJumpHeight * -2f * currentGravity
+            );
         }
 
-        velocity.y += gravity * Time.deltaTime;
+        velocity.y += currentGravity * Time.deltaTime;
 
-        Vector3 finalMove = move * Time.deltaTime + velocity * Time.deltaTime;
+        Vector3 finalMove =
+            move * Time.deltaTime + velocity * Time.deltaTime;
+
         controller.Move(finalMove);
     }
-    
+
+    public void SetSwimming(bool swimming)
+    {
+        isSwimming = swimming;
+    }
+
     public void SnapToGround()
     {
-        if(
+        if (
             Physics.Raycast(
                 transform.position + Vector3.up * 50f,
                 Vector3.down,
                 out RaycastHit hit,
-                200f, LayerMask.GetMask("Ground")
+                200f,
+                LayerMask.GetMask("Ground")
             )
         )
         {
