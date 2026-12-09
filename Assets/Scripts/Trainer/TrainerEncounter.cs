@@ -215,4 +215,27 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
             party.Add(new CreatureInstance(species, level));
         }
     }
+
+    public void ResetAfterPlayerLoss()
+    {
+        defeated = false;
+        distanceTraveled = 0f;
+
+        foreach (CreatureInstance creature in party)
+        {
+            creature.HealFull();
+        }
+
+        if (player != null) {
+            lastPlayerPosition = player.position;
+        }
+
+        if (trainerWander != null) {
+            trainerWander.ResetWandering();
+        }
+
+        if (interactor != null) {
+            interactor.UnlockInteraction();
+        }
+    }
 }

@@ -10262,7 +10262,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrainerEncounter
   trainer: {fileID: 11400000, guid: 99a3c8ddb87515f4b81a641814e0f8bf, type: 2}
   trainerTransform: {fileID: 362217505}
-  resetDistance: 100
+  resetDistance: 500
   isFinalTrainer: 0
 --- !u!4 &362217505
 Transform:
@@ -10341,6 +10341,7 @@ GameObject:
   m_Component:
   - component: {fileID: 365758406}
   - component: {fileID: 365758405}
+  - component: {fileID: 365758407}
   m_Layer: 0
   m_Name: BattleManager
   m_TagString: Untagged
@@ -10399,6 +10400,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &365758407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 365758404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c64090d21366994c9c8c550c1d88822, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleTreeCuller
+  clearRadius: 15
 --- !u!1 &366761556 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: 8d0f8d245e86d584eab271d69f0258f7, type: 3}
@@ -42279,6 +42293,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1643086149}
   - component: {fileID: 1643086148}
+  - component: {fileID: 1643086150}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -42314,6 +42329,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1643086150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643086147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a34d6ce5d77f6e4d8fc49e21bac67ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkyManager
+  skySpeed: 0.5
 --- !u!1 &1653666085 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5568371526223589888, guid: 8d0f8d245e86d584eab271d69f0258f7, type: 3}

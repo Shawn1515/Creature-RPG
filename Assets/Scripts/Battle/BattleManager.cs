@@ -112,6 +112,27 @@ public class BattleManager : MonoBehaviour
 
         PositionBattleParticipants();
 
+        BattleTreeCuller treeCuller = GetComponent<BattleTreeCuller>();
+        if (treeCuller != null)
+        {
+            if (trainerBattle && currentTrainer != null &&
+                currentTrainer.trainerTransform != null)
+            {
+                treeCuller.HideTrees(
+                    playerCreatureTransform.position,
+                    enemyTransform.position,
+                    currentTrainer.trainerTransform.position
+                );
+            }
+            else
+            {
+                treeCuller.HideTrees(
+                    playerCreatureTransform.position,
+                    enemyTransform.position
+                );
+            }
+        }
+
         interactor.UnlockInteraction();
 
         Cursor.lockState = CursorLockMode.None;
@@ -291,6 +312,7 @@ public class BattleManager : MonoBehaviour
 
     public void EndBattle()
     {
+        GetComponent<BattleTreeCuller>()?.RestoreTrees();
         bool playerWon = !playerLost && !run;
         bool playerWasDefeated = playerLost;
 
@@ -321,6 +343,10 @@ public class BattleManager : MonoBehaviour
 
         if(trainerBattle)
         {
+            if(playerWasDefeated && currentTrainer != null)
+            {
+                currentTrainer.ResetAfterPlayerLoss();
+            }
             Destroy(currentEnemyCreatureObject);
             namePanel.SetActive(false);
         }
