@@ -36,6 +36,6 @@ MonoBehaviour:
   - A wild Tadbara appeared!
   - It wants to beat you up!
   experienceReward: 20
-  evolution: {fileID: 0}
-  evolutionLevel: 0
+  evolution: {fileID: 11400000, guid: 83e3450abf260dd4bb8f0d71cadcb599, type: 2}
+  evolutionLevel: 15
   primaryType: 1

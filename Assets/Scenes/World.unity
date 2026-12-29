@@ -40014,7 +40014,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9afd26f53afc4d4090ff2fa8b146ce4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCreatureManager
-  starterCreatureData: {fileID: 11400000, guid: 7f50a405d4cbde442ab457804f05019e, type: 2}
+  starterCreatureData: {fileID: 11400000, guid: 83e3450abf260dd4bb8f0d71cadcb599, type: 2}
 --- !u!4 &1535524224
 Transform:
   m_ObjectHideFlags: 0
