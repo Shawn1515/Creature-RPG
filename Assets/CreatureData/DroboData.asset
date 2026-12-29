@@ -33,7 +33,7 @@ MonoBehaviour:
   creaturePrefab: {fileID: 1692183100285972404, guid: cfc1a89cf5d94614db2657929a3ea072, type: 3}
   wildPrefab: {fileID: 7684319672074068297, guid: 795f0fcd23efc51409786ed1ea0dba51, type: 3}
   encounterText:
-  - A wild Droof appeared!
+  - A wild Drobo appeared!
   - It wants to beat you up!
   experienceReward: 99999
   evolution: {fileID: 11400000, guid: 591f0cdc40b420f47982dff178a7edcf, type: 2}

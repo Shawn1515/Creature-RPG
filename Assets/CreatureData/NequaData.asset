@@ -32,7 +32,9 @@ MonoBehaviour:
     level: 0
   creaturePrefab: {fileID: 0}
   wildPrefab: {fileID: 0}
-  encounterText: []
+  encounterText:
+  - A wild Nequa appeared!
+  - It wants to beat you up!
   experienceReward: 20
   evolution: {fileID: 0}
   evolutionLevel: 0
