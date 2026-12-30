@@ -25,9 +25,12 @@ public class CreatureAttack : MonoBehaviour
     // Called by an Animation Event
     public void ThrowStick()
     {
+        Debug.Log("ThrowStick event fired!");
+
+        Debug.Log("StickThrow reference: " + (stickThrow != null));
+        Debug.Log("Attack target reference: " + (attackTarget != null));
+
         if (stickThrow != null && attackTarget != null)
-        {
             StartCoroutine(stickThrow.ThrowAt(attackTarget));
-        }
     }
 }

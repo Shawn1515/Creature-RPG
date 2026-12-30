@@ -403,7 +403,7 @@ hiddenFillAreas.Clear();
 
     IEnumerator DelayedHPUpdate()
     {
-        yield return new WaitForSeconds(1.25f);
+        yield return new WaitForSeconds(1.5f);
 
         StartCoroutine(AnimateHPBar(
             playerUI.hpSlider,
@@ -736,7 +736,7 @@ hiddenFillAreas.Clear();
 
     IEnumerator DelayedPlayerAttackMessage(int mult)
     {
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2f);
 
         if (mult == 1)
         {
@@ -1013,7 +1013,7 @@ hiddenFillAreas.Clear();
 
     IEnumerator DelayedEnemyAttackMessage(int mult)
     {
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2f);
 
         if (mult == 1)
         {

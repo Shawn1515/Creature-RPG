@@ -17,6 +17,7 @@ public class StickThrow : MonoBehaviour
     private Vector3 originalLocalPosition;
     private Quaternion originalLocalRotation;
     private Vector3 originalLocalScale;
+
     private bool isThrowing;
 
     void Start()
@@ -33,14 +34,13 @@ public class StickThrow : MonoBehaviour
 
         isThrowing = true;
 
-        // Detach from the mouth while keeping its world transform.
         transform.SetParent(null, true);
 
         Vector3 startPosition = transform.position;
         Vector3 hitPosition = target.position;
         Quaternion startRotation = transform.rotation;
 
-        // Fly toward the opponent.
+        // Throw toward opponent.
         float timer = 0f;
 
         while (timer < throwDuration)
@@ -55,19 +55,19 @@ public class StickThrow : MonoBehaviour
             position.y += Mathf.Sin(t * Mathf.PI) * arcHeight;
 
             transform.position = position;
+
             transform.rotation = startRotation *
-                Quaternion.Euler(0f, 0f, spinSpeed * t);
+                Quaternion.Euler(0f, -spinSpeed * t, 0f);
 
             yield return null;
         }
 
-        // Briefly reach the opponent.
         if (target != null)
             transform.position = target.position;
 
         yield return new WaitForSeconds(0.1f);
 
-        // Fly back toward the mouth.
+        // Return to mouth.
         Vector3 returnStart = transform.position;
         Quaternion returnRotation = transform.rotation;
 
@@ -87,13 +87,14 @@ public class StickThrow : MonoBehaviour
             position.y += Mathf.Sin(t * Mathf.PI) * returnArcHeight;
 
             transform.position = position;
+
             transform.rotation = returnRotation *
-                Quaternion.Euler(0f, 0f, spinSpeed * t);
+                Quaternion.Euler(0f, -spinSpeed * t, 0f);
 
             yield return null;
         }
 
-        // Reattach exactly where it started.
+        // Restore original transform.
         transform.SetParent(mouthBone, false);
         transform.localPosition = originalLocalPosition;
         transform.localRotation = originalLocalRotation;

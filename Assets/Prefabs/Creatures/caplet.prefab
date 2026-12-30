@@ -1383,8 +1383,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StickThrow
   mouthBone: {fileID: 7658068210721777840}
   throwDuration: 0.5
+  returnDuration: 0.4
   spinSpeed: 720
   arcHeight: 1
+  returnArcHeight: 1
 --- !u!1 &4892688896892256417
 GameObject:
   m_ObjectHideFlags: 0
@@ -1929,6 +1931,7 @@ GameObject:
   - component: {fileID: 1607500383384208868}
   - component: {fileID: 2811500357508989078}
   - component: {fileID: 6069528742860152947}
+  - component: {fileID: 2037896740804268337}
   m_Layer: 0
   m_Name: Visuals
   m_TagString: Untagged
@@ -1997,6 +2000,21 @@ MonoBehaviour:
   bounceSpeed: 2
   tiltAngle: 5
   tiltSpeed: 1.5
+--- !u!114 &2037896740804268337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7714107138619734503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afafc0e0c1039841822f4a32fc80cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureAttack
+  animator: {fileID: 2811500357508989078}
+  attackTrigger: Attack
+  stickThrow: {fileID: 136916151177121915}
 --- !u!1 &7772588619053000469
 GameObject:
   m_ObjectHideFlags: 0
@@ -2930,9 +2948,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a1bd94df284b504788d109a71a3d880, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9095523472845154219}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a1bd94df284b504788d109a71a3d880, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7202273079269555289}
   m_SourcePrefab: {fileID: 100100000, guid: 6a1bd94df284b504788d109a71a3d880, type: 3}
 --- !u!1 &5888011544995465662 stripped
 GameObject:
@@ -3055,21 +3070,6 @@ MonoBehaviour:
   battleCanvas: {fileID: 7804628446462195997}
   nameText: {fileID: 5045308898567073452}
   hpSlider: {fileID: 5811275967131999037}
---- !u!114 &7202273079269555289
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5888011544995465662}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6afafc0e0c1039841822f4a32fc80cf2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CreatureAttack
-  animator: {fileID: 2811500357508989078}
-  attackTrigger: Attack
-  stickThrow: {fileID: 136916151177121915}
 --- !u!4 &6556603208744751876 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6a1bd94df284b504788d109a71a3d880, type: 3}
