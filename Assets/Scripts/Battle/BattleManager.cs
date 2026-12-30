@@ -1354,16 +1354,15 @@ hiddenFillAreas.Clear();
         CreatureAttack creatureAttack =
             attacker.GetComponentInChildren<CreatureAttack>();
 
-        bool hasOwnAttackAnimation =
-            creatureAttack != null &&
-            creatureAttack.animator != null;
+        bool hasOwnAttack = creatureAttack != null;
 
-        if (hasOwnAttackAnimation)
+        if (hasOwnAttack)
         {
             creatureAttack.PlayAttack(target);
         }
         else
         {
+            // Original forward-and-back attack.
             Vector3 startPosition = attacker.position;
             Vector3 direction = (target.position - attacker.position).normalized;
             Vector3 attackPosition = target.position - direction * 6f;
@@ -1377,6 +1376,7 @@ hiddenFillAreas.Clear();
                     yield break;
 
                 timer += Time.deltaTime;
+
                 attacker.position = Vector3.Lerp(
                     startPosition,
                     attackPosition,
@@ -1394,6 +1394,7 @@ hiddenFillAreas.Clear();
                     yield break;
 
                 timer += Time.deltaTime;
+
                 attacker.position = Vector3.Lerp(
                     attackPosition,
                     startPosition,
@@ -1407,6 +1408,7 @@ hiddenFillAreas.Clear();
                 attacker.position = startPosition;
         }
     }
+
 
 
     public bool IsForcedSwitch => forcedSwitch;

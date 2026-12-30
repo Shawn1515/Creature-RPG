@@ -8,6 +8,8 @@ public class FloatingCreature : MonoBehaviour
     public float tiltAngle = 5f;
     public float tiltSpeed = 1.5f;
 
+    public bool isAttacking;
+
     private Vector3 startPosition;
     private Quaternion startRotation;
 
@@ -19,10 +21,11 @@ public class FloatingCreature : MonoBehaviour
 
     void Update()
     {
-        if(GameManager.Instance.GetState() != GameState.Party)
+        if (GameManager.Instance.GetState() != GameState.Party && !isAttacking)
         {
             float bounce = Mathf.Sin(Time.time * bounceSpeed) * bounceHeight;
             transform.localPosition = startPosition + Vector3.up * bounce;
+
             float tilt = Mathf.Sin(Time.time * tiltSpeed) * tiltAngle;
             transform.localRotation = startRotation * Quaternion.Euler(0f, 0f, tilt);
         }

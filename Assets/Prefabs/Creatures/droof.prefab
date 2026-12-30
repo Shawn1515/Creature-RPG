@@ -1522,6 +1522,7 @@ MonoBehaviour:
   bounceSpeed: 3
   tiltAngle: 0
   tiltSpeed: 0
+  isAttacking: 0
 --- !u!1 &9052627856565103605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1783,7 +1784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowerCreature
   player: {fileID: 0}
-  followDistance: 6
+  followDistance: 8
   moveSpeed: 6
   rotationSpeed: 360
   teleportAfterBlockedSeconds: 5
@@ -1841,4 +1842,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CreatureAttack
   animator: {fileID: 0}
   attackTrigger: Attack
+  slashEffectPrefab: {fileID: 0}
+  slashSpawnPoint: {fileID: 0}
+  slashSpawnDelay: 0.05
+  slashLifetime: 2
+  spinDuration: 0.6
+  spinAmount: 450
+  spinAxis: {x: 0, y: 1, z: 0}
+  jumpHeight: 1
+  jumpDirection: {x: 0, y: 1, z: 0}
+  slashDuration: 0.3
+  slashAngle: -100
+  slashAxis: {x: 0, y: 0, z: 1}
+  recoveryDuration: 0.25
   stickThrow: {fileID: 0}

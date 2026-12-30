@@ -227,6 +227,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &427760208428873013
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2776472255421863662}
+  m_Layer: 0
+  m_Name: SlashSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2776472255421863662
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427760208428873013}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2, y: 1.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6016324202766543711}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1094834200906102171
 GameObject:
   m_ObjectHideFlags: 0
@@ -800,7 +831,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5485190279009869708}
   m_LocalRotation: {x: 0.1509867, y: -0.4864331, z: 0.08577128, w: 0.8562881}
-  m_LocalPosition: {x: 0, y: 0, z: 2.19}
+  m_LocalPosition: {x: 0, y: 0, z: 3.43}
   m_LocalScale: {x: 0.010000002, y: 0.010000001, z: 0.010000001}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -811,7 +842,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 5.21, y: 4.31}
+  m_AnchoredPosition: {x: 2.32, y: 2.99}
   m_SizeDelta: {x: 950, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &6680215963876897379
@@ -900,6 +931,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6016324202766543711}
   - component: {fileID: 52870424951015570}
+  - component: {fileID: 7952353162077654260}
   m_Layer: 0
   m_Name: Visuals
   m_TagString: Untagged
@@ -925,6 +957,7 @@ Transform:
   - {fileID: 8909666606838036577}
   - {fileID: 6429942802056787541}
   - {fileID: 7869192930248674864}
+  - {fileID: 2776472255421863662}
   m_Father: {fileID: 989431202796758832}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &52870424951015570
@@ -943,6 +976,35 @@ MonoBehaviour:
   bounceSpeed: 2
   tiltAngle: 0.5
   tiltSpeed: 1.5
+  isAttacking: 0
+--- !u!114 &7952353162077654260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5845478451247980316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afafc0e0c1039841822f4a32fc80cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureAttack
+  animator: {fileID: 0}
+  attackTrigger: Attack
+  slashEffectPrefab: {fileID: 7098392831196666381, guid: b7659a3052d772f4a80525aa208a0f24, type: 3}
+  slashSpawnPoint: {fileID: 2776472255421863662}
+  slashSpawnDelay: 0.15
+  slashLifetime: 2
+  spinDuration: 0.5
+  spinAmount: 450
+  spinAxis: {x: 0, y: 1, z: 0}
+  jumpHeight: 1
+  jumpDirection: {x: 0, y: 1, z: 0}
+  slashDuration: 0.25
+  slashAngle: 100
+  slashAxis: {x: 0, y: 0, z: 1}
+  recoveryDuration: 0.25
+  stickThrow: {fileID: 0}
 --- !u!1 &5961087691506941791
 GameObject:
   m_ObjectHideFlags: 0
@@ -1272,7 +1334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowerCreature
   player: {fileID: 0}
-  followDistance: 6
+  followDistance: 8
   moveSpeed: 6
   rotationSpeed: 360
   teleportAfterBlockedSeconds: 5

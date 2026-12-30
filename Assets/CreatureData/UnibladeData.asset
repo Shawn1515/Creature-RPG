@@ -31,7 +31,7 @@ MonoBehaviour:
   - move: {fileID: 11400000, guid: 7cdcdb362ca972c43a9fec7a14ed29dd, type: 2}
     level: 0
   creaturePrefab: {fileID: 500175275520376202, guid: 742f480439b03f74db7671451fe9b2cc, type: 3}
-  wildPrefab: {fileID: 1490045078194645433, guid: ead2ca45c0c317f4b815a5a9e9cd8103, type: 3}
+  wildPrefab: {fileID: 4699499886564370255, guid: dfa5d1cf2076740458ee61b38ed36c19, type: 3}
   encounterText:
   - A wild Uniblade appeared!
   - It wants to beat you up!

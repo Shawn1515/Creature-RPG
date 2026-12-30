@@ -517,6 +517,7 @@ MonoBehaviour:
   bounceSpeed: 2
   tiltAngle: 5
   tiltSpeed: 1.5
+  isAttacking: 0
 --- !u!1 &4471512674957448554
 GameObject:
   m_ObjectHideFlags: 0
@@ -1465,7 +1466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowerCreature
   player: {fileID: 0}
-  followDistance: 6
+  followDistance: 8
   moveSpeed: 6
   rotationSpeed: 360
   teleportAfterBlockedSeconds: 5
