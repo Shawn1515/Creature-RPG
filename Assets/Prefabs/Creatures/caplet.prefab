@@ -1338,6 +1338,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7801184466195232486}
+  - component: {fileID: 136916151177121915}
   m_Layer: 0
   m_Name: Stick
   m_TagString: Untagged
@@ -1368,6 +1369,22 @@ Transform:
   - {fileID: 1816597957400680761}
   m_Father: {fileID: 7658068210721777840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &136916151177121915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4736272285145556216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad15a8f9c1a34e44da3c3c4a2ae017b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StickThrow
+  mouthBone: {fileID: 7658068210721777840}
+  throwDuration: 0.5
+  spinSpeed: 720
+  arcHeight: 1
 --- !u!1 &4892688896892256417
 GameObject:
   m_ObjectHideFlags: 0
@@ -1671,7 +1688,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6420166558694232533}
   m_LocalRotation: {x: 0.15098669, y: -0.4864334, z: 0.08577134, w: 0.8562879}
-  m_LocalPosition: {x: 0, y: 0, z: 3.75}
+  m_LocalPosition: {x: 0, y: 0, z: 4.88}
   m_LocalScale: {x: 0.013333334, y: 0.013333331, z: 0.013333333}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1928,7 +1945,7 @@ Transform:
   m_GameObject: {fileID: 7714107138619734503}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 1.1300001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2552,8 +2569,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -5, y: 0}
+  m_SizeDelta: {x: -10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2111057264328251217
 CanvasRenderer:
@@ -2913,6 +2930,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a1bd94df284b504788d109a71a3d880, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9095523472845154219}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a1bd94df284b504788d109a71a3d880, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7202273079269555289}
   m_SourcePrefab: {fileID: 100100000, guid: 6a1bd94df284b504788d109a71a3d880, type: 3}
 --- !u!1 &5888011544995465662 stripped
 GameObject:
@@ -2939,7 +2959,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 2, y: 1.5, z: 4.5}
-  m_Center: {x: 0, y: 0.3, z: -1.5}
+  m_Center: {x: 0, y: 0.3, z: -0.3}
 --- !u!143 &5115571130516586055
 CharacterController:
   m_ObjectHideFlags: 0
@@ -3035,6 +3055,21 @@ MonoBehaviour:
   battleCanvas: {fileID: 7804628446462195997}
   nameText: {fileID: 5045308898567073452}
   hpSlider: {fileID: 5811275967131999037}
+--- !u!114 &7202273079269555289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5888011544995465662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afafc0e0c1039841822f4a32fc80cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureAttack
+  animator: {fileID: 2811500357508989078}
+  attackTrigger: Attack
+  stickThrow: {fileID: 136916151177121915}
 --- !u!4 &6556603208744751876 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6a1bd94df284b504788d109a71a3d880, type: 3}

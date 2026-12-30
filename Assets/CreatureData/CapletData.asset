@@ -36,6 +36,6 @@ MonoBehaviour:
   - A wild Caplet appeared!
   - It wants to beat you up!
   experienceReward: 20
-  evolution: {fileID: 0}
-  evolutionLevel: 0
+  evolution: {fileID: 11400000, guid: d9e69e9b7be983846b6e709797377e93, type: 2}
+  evolutionLevel: 30
   primaryType: 1

@@ -60,6 +60,7 @@ public class BattleManager : MonoBehaviour
     private TrainerEncounter currentTrainer;
     private GameObject currentEnemyCreatureObject;
     private BossEncounter currentBoss;
+    private List<GameObject> hiddenFillAreas = new List<GameObject>();
 
     private void Awake()
     {
@@ -316,6 +317,16 @@ public class BattleManager : MonoBehaviour
         bool playerWon = !playerLost && !run;
         bool playerWasDefeated = playerLost;
 
+        foreach (GameObject fillArea in hiddenFillAreas)
+        {
+            if (fillArea != null)
+            {
+                fillArea.SetActive(true);
+            }
+        }
+
+hiddenFillAreas.Clear();
+
         MusicManager.Instance.StartOverworldMusic();
 
         if(playerUI.battleCanvas != null)
@@ -387,8 +398,22 @@ public class BattleManager : MonoBehaviour
 
     void UpdateHPUI()
     {
-        StartCoroutine(AnimateHPBar(playerUI.hpSlider, (float)playerCreature.currentHP / playerCreature.MaxHP));
-        StartCoroutine(AnimateHPBar(enemyUI.hpSlider, (float)enemyCreature.currentHP / enemyCreature.MaxHP));
+        StartCoroutine(DelayedHPUpdate());
+    }
+
+    IEnumerator DelayedHPUpdate()
+    {
+        yield return new WaitForSeconds(1.25f);
+
+        StartCoroutine(AnimateHPBar(
+            playerUI.hpSlider,
+            (float)playerCreature.currentHP / playerCreature.MaxHP
+        ));
+
+        StartCoroutine(AnimateHPBar(
+            enemyUI.hpSlider,
+            (float)enemyCreature.currentHP / enemyCreature.MaxHP
+        ));
     }
 
     IEnumerator AnimateHPBar(Slider bar, float targetValue)
@@ -409,6 +434,17 @@ public class BattleManager : MonoBehaviour
             yield return null;
         }
         bar.value = targetValue;
+        if (targetValue <= 0f)
+        {
+            GameObject fillArea = bar.fillRect.parent.gameObject;
+
+            fillArea.SetActive(false);
+
+            if (!hiddenFillAreas.Contains(fillArea))
+            {
+                hiddenFillAreas.Add(fillArea);
+            }
+        }
     }
 
 
@@ -663,105 +699,95 @@ public class BattleManager : MonoBehaviour
         GameManager.Instance.SetState(GameState.BattleParty);
         PartyUI.Instance.OpenForBattle();
     }
+    
     void PlayerAttack()
     {
         Debug.Log("Player Attack!");
+
         int mult = 0;
-        float multiplier = TypeChart.GetMultiplier(selectedMove.moveType, enemyCreature.species.primaryType);
-        if(multiplier > 1)
-        {
-            mult = 1;
-        }
-        if(multiplier < 1)
-        {
-            mult = -1;
-        }
-        if(selectedMove.moveType == playerCreature.species.primaryType)
-        {
+        float multiplier = TypeChart.GetMultiplier(
+            selectedMove.moveType,
+            enemyCreature.species.primaryType
+        );
+
+        if (multiplier > 1) mult = 1;
+        if (multiplier < 1) mult = -1;
+
+        if (selectedMove.moveType == playerCreature.species.primaryType)
             multiplier *= 1.5f;
-        }
+
         int damage = Mathf.Max(
             1,
-            Mathf.RoundToInt(multiplier * (0.5f * selectedMove.power* playerCreature.Attack / enemyCreature.Defense))
+            Mathf.RoundToInt(
+                multiplier * (0.5f * selectedMove.power *
+                playerCreature.Attack / enemyCreature.Defense)
+            )
         );
 
         enemyCreature.currentHP -= damage;
-
         if (enemyCreature.currentHP < 0)
-        {
             enemyCreature.currentHP = 0;
-        }
 
         StartCoroutine(AttackAnimation(playerCreatureTransform, enemyTransform));
-
         UpdateHPUI();
 
-        if(mult == 1)
+        StartCoroutine(DelayedPlayerAttackMessage(mult));
+    }
+
+    IEnumerator DelayedPlayerAttackMessage(int mult)
+    {
+        yield return new WaitForSeconds(1.5f);
+
+        if (mult == 1)
         {
             BattleDialogueUI.Instance.ShowMessage(
                 "It's super effective!",
                 PlayerEffect
             );
-            return;
+            yield break;
         }
 
-        if(mult == -1)
+        if (mult == -1)
         {
             BattleDialogueUI.Instance.ShowMessage(
                 "It's not very effective...",
                 PlayerEffect
             );
-            return;
+            yield break;
         }
 
         if (enemyCreature.currentHP <= 0)
         {
-            if(trainerBattle)
-            {
-                BattleDialogueUI.Instance.ShowMessage(
-                    $"{currentTrainer.trainer.trainerName}'s {enemyCreature.CreatureName} fainted!",
-                    () =>
-                    {
-                        GiveExperience();
-                        StartCoroutine(FaintedAnimation(enemyTransform, false));
-                    }
-                );
-            }
-            else {
-                BattleDialogueUI.Instance.ShowMessage(
-                    $"Wild {enemyCreature.CreatureName} fainted!",
-                    () =>
-                    {
-                        GiveExperience();
-                        StartCoroutine(FaintedAnimation(enemyTransform, false));
-                    }
-                );
-            }
+            string message = trainerBattle
+                ? $"{currentTrainer.trainer.trainerName}'s {enemyCreature.CreatureName} fainted!"
+                : $"Wild {enemyCreature.CreatureName} fainted!";
 
-            return;
+            BattleDialogueUI.Instance.ShowMessage(
+                message,
+                () =>
+                {
+                    GiveExperience();
+                    StartCoroutine(FaintedAnimation(enemyTransform, false));
+                }
+            );
+
+            yield break;
         }
 
-        if(playerFirst) {
-            if(trainerBattle)
-            {
-                BattleDialogueUI.Instance.ShowMessage(
-                    $"{currentTrainer.trainer.trainerName}'s {enemyCreature.CreatureName} used {enemyMove.moveName}!",
-                    EnemyAttack
-                );
-            }
-            else
-            {
-                BattleDialogueUI.Instance.ShowMessage(
-                    $"Wild {enemyCreature.CreatureName} used {enemyMove.moveName}!",
-                    EnemyAttack
-                );
-            }
+        if (playerFirst)
+        {
+            string message = trainerBattle
+                ? $"{currentTrainer.trainer.trainerName}'s {enemyCreature.CreatureName} used {enemyMove.moveName}!"
+                : $"Wild {enemyCreature.CreatureName} used {enemyMove.moveName}!";
+
+            BattleDialogueUI.Instance.ShowMessage(message, EnemyAttack);
         }
         else
         {
             SetMoveButtonsActive(true);
         }
     }
+
     void TrainerWon()
     {
         currentTrainer.MarkDefeated();
@@ -951,67 +977,77 @@ public class BattleManager : MonoBehaviour
     }
 
 
+    
     void EnemyAttack()
     {
         int mult = 0;
-        float multiplier = TypeChart.GetMultiplier(enemyMove.moveType, playerCreature.species.primaryType);
-        if(multiplier > 1)
-        {
-            mult = 1;
-        }
-        if(multiplier < 1)
-        {
-            mult = -1;
-        }
-        if(enemyMove.moveType == enemyCreature.species.primaryType)
-        {
+        float multiplier = TypeChart.GetMultiplier(
+            enemyMove.moveType,
+            playerCreature.species.primaryType
+        );
+
+        if (multiplier > 1) mult = 1;
+        if (multiplier < 1) mult = -1;
+
+        if (enemyMove.moveType == enemyCreature.species.primaryType)
             multiplier *= 1.5f;
-        }
+
         int damage = Mathf.Max(
             1,
-            Mathf.RoundToInt(multiplier * (0.5f * enemyMove.power * enemyCreature.Attack / playerCreature.Defense)));
+            Mathf.RoundToInt(
+                multiplier * (0.5f * enemyMove.power *
+                enemyCreature.Attack / playerCreature.Defense)
+            )
+        );
+
         playerCreature.currentHP -= damage;
 
         if (playerCreature.currentHP <= 0)
-        {
             playerCreature.currentHP = 0;
-        }
 
         StartCoroutine(AttackAnimation(enemyTransform, playerCreatureTransform));
-
         UpdateHPUI();
 
-        if(mult == 1)
+        StartCoroutine(DelayedEnemyAttackMessage(mult));
+    }
+
+    IEnumerator DelayedEnemyAttackMessage(int mult)
+    {
+        yield return new WaitForSeconds(1.5f);
+
+        if (mult == 1)
         {
             BattleDialogueUI.Instance.ShowMessage(
                 "It's super effective!",
                 EnemyEffect
             );
-            return;
+            yield break;
         }
 
-        if(mult == -1)
+        if (mult == -1)
         {
             BattleDialogueUI.Instance.ShowMessage(
                 "It's not very effective...",
                 EnemyEffect
             );
-            return;
+            yield break;
         }
 
         if (playerCreature.currentHP <= 0)
         {
             enemyFreeTurn = false;
+
             BattleDialogueUI.Instance.ShowMessage(
                 $"{playerCreature.CreatureName} fainted!",
                 () =>
-                    {
-                        StartCoroutine(FaintedAnimation(playerCreatureTransform, true));
-                    }
+                {
+                    StartCoroutine(FaintedAnimation(playerCreatureTransform, true));
+                }
             );
 
-            return;
+            yield break;
         }
+
         if (enemyFreeTurn)
         {
             enemyFreeTurn = false;
@@ -1029,6 +1065,7 @@ public class BattleManager : MonoBehaviour
             SetMoveButtonsActive(true);
         }
     }
+
 
     void EnemyEffect()
     {
@@ -1307,51 +1344,70 @@ public class BattleManager : MonoBehaviour
                 Quaternion.LookRotation(direction);
         }
     }
+    
     IEnumerator AttackAnimation(Transform attacker, Transform target)
     {
-        Vector3 startPosition = attacker.position;
-        Vector3 direction =(target.position - attacker.position).normalized;
-        Vector3 attackPosition = target.position - direction * 6f;
-        attackPosition.y = startPosition.y;
+        if (attacker == null || target == null)
+            yield break;
 
-        float timer = 0f;
-        while (timer < 0.2f)
+        // Find the attack component on the creature or its model child.
+        CreatureAttack creatureAttack =
+            attacker.GetComponentInChildren<CreatureAttack>();
+
+        bool hasOwnAttackAnimation =
+            creatureAttack != null &&
+            creatureAttack.animator != null;
+
+        if (hasOwnAttackAnimation)
         {
-            if(attacker == null)
-            {
-                yield break;
-            }
-            timer += Time.deltaTime;
-            attacker.position = Vector3.Lerp(
-                startPosition,
-                attackPosition,
-                timer / 0.2f
-            );
-            yield return null;
+            creatureAttack.PlayAttack(target);
         }
-
-        timer = 0f;
-        while (timer < 0.2f)
+        else
         {
-            if(attacker == null)
+            Vector3 startPosition = attacker.position;
+            Vector3 direction = (target.position - attacker.position).normalized;
+            Vector3 attackPosition = target.position - direction * 6f;
+            attackPosition.y = startPosition.y;
+
+            float timer = 0f;
+
+            while (timer < 0.2f)
             {
-                yield break;
+                if (attacker == null)
+                    yield break;
+
+                timer += Time.deltaTime;
+                attacker.position = Vector3.Lerp(
+                    startPosition,
+                    attackPosition,
+                    timer / 0.2f
+                );
+
+                yield return null;
             }
-            timer += Time.deltaTime;
 
-            attacker.position = Vector3.Lerp(
-                attackPosition,
-                startPosition,
-                timer / 0.2f
-            );
+            timer = 0f;
 
-            yield return null;
-        }
-        if(attacker != null)
-        {
-            attacker.position = startPosition;
+            while (timer < 0.2f)
+            {
+                if (attacker == null)
+                    yield break;
+
+                timer += Time.deltaTime;
+                attacker.position = Vector3.Lerp(
+                    attackPosition,
+                    startPosition,
+                    timer / 0.2f
+                );
+
+                yield return null;
+            }
+
+            if (attacker != null)
+                attacker.position = startPosition;
         }
     }
+
 
     public bool IsForcedSwitch => forcedSwitch;
 }

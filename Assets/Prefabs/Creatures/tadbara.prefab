@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 4683623380292935594}
   - component: {fileID: 5842836735874990920}
   - component: {fileID: 1997786594409049995}
+  - component: {fileID: 7328697545875280322}
   m_Layer: 0
   m_Name: Visuals
   m_TagString: Untagged
@@ -109,6 +110,21 @@ MonoBehaviour:
   bounceSpeed: 2
   tiltAngle: 5
   tiltSpeed: 1.5
+--- !u!114 &7328697545875280322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413628895574825579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afafc0e0c1039841822f4a32fc80cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureAttack
+  animator: {fileID: 5842836735874990920}
+  attackTrigger: Attack
+  stickThrow: {fileID: 3814169503325267467}
 --- !u!1 &947108395927549336
 GameObject:
   m_ObjectHideFlags: 0
@@ -1153,8 +1169,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -5, y: 0}
+  m_SizeDelta: {x: -10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2517258211451516349
 CanvasRenderer:
@@ -1395,8 +1411,9 @@ GameObject:
   - component: {fileID: 2381705811103489690}
   - component: {fileID: 8266545889509446703}
   - component: {fileID: 8235742376425674387}
+  - component: {fileID: 3814169503325267467}
   m_Layer: 0
-  m_Name: Celery
+  m_Name: Stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1412,7 +1429,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7036652, y: -0.7067842, z: 0.021360416, w: 0.069679886}
   m_LocalPosition: {x: 0.033691198, y: 0.20690763, z: 0.4802723}
-  m_LocalScale: {x: 1, y: 1.0417075, z: 2.1546206}
+  m_LocalScale: {x: 1.5, y: 1.562562, z: 3.2319314}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8495838738813704275}
@@ -1474,6 +1491,24 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3814169503325267467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8232519318241403169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad15a8f9c1a34e44da3c3c4a2ae017b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StickThrow
+  mouthBone: {fileID: 8495838738813704275}
+  throwDuration: 0.5
+  returnDuration: 0.4
+  spinSpeed: 720
+  arcHeight: 1
+  returnArcHeight: 1
 --- !u!1 &8662767474814806623
 GameObject:
   m_ObjectHideFlags: 0
