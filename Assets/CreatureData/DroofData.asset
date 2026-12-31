@@ -37,7 +37,7 @@ MonoBehaviour:
   encounterText:
   - A wild Droof appeared!
   - It wants to beat you up!
-  experienceReward: 50
+  experienceReward: 100
   evolution: {fileID: 0}
   evolutionLevel: 0
   primaryType: 6

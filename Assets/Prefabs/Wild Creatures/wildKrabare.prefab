@@ -674,6 +674,7 @@ GameObject:
   m_Component:
   - component: {fileID: 914951423884407781}
   - component: {fileID: 1588848405242766177}
+  - component: {fileID: 3385188060323760960}
   m_Layer: 0
   m_Name: Visuals
   m_TagString: Untagged
@@ -699,6 +700,7 @@ Transform:
   - {fileID: 2231049106828757729}
   - {fileID: 2952238019416139861}
   - {fileID: 5768610465419984197}
+  - {fileID: 8557168800072249584}
   m_Father: {fileID: 1869357310869352507}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1588848405242766177
@@ -717,6 +719,51 @@ MonoBehaviour:
   bounceSpeed: 2
   tiltAngle: 5
   tiltSpeed: 1.5
+  isAttacking: 0
+--- !u!114 &3385188060323760960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6316717896725871158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afafc0e0c1039841822f4a32fc80cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureAttack
+  animator: {fileID: 0}
+  attackTrigger: Attack
+  slashEffectPrefab: {fileID: 0}
+  slashSpawnPoint: {fileID: 0}
+  slashSpawnDelay: 0
+  slashLifetime: 0
+  particleEffectPrefab: {fileID: 688527928792375571, guid: ca5678a67971360408484fc2051d9d2e, type: 3}
+  particleSpawnPoint: {fileID: 8557168800072249584}
+  particleSpawnDelay: 0.05
+  particleLifetime: 3
+  spinDuration: 0
+  spinAmount: 0
+  spinAxis: {x: 0, y: 1, z: 0}
+  jumpHeight: 0
+  jumpDirection: {x: 0, y: 1, z: 0}
+  slashDuration: 0.3
+  slashAngle: -10
+  slashAxis: {x: 1, y: 0, z: 0}
+  recoveryDuration: 0.25
+  stickThrow: {fileID: 0}
+  leftWing: {fileID: 0}
+  rightWing: {fileID: 0}
+  leftWindSpawnPoint: {fileID: 0}
+  rightWindSpawnPoint: {fileID: 0}
+  windCrescentPrefab: {fileID: 0}
+  leftWingAxis: {x: 0, y: 0, z: 0}
+  rightWingAxis: {x: 0, y: 0, z: 0}
+  wingSpreadAngle: 0
+  wingFlapAngle: 0
+  wingSpreadDuration: 0
+  wingFlapDuration: 0
+  wingRecoveryDuration: 0
 --- !u!1 &7267078757007074744
 GameObject:
   m_ObjectHideFlags: 0
@@ -792,6 +839,37 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &7370987869377331241
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8557168800072249584}
+  m_Layer: 0
+  m_Name: WaterSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8557168800072249584
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7370987869377331241}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.505, z: 1.93}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 914951423884407781}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7636097831259994385
 GameObject:
   m_ObjectHideFlags: 0

@@ -41,7 +41,7 @@ MonoBehaviour:
   encounterText:
   - A wild Krabare appeared!
   - It wants to beat you up!
-  experienceReward: 20
+  experienceReward: 75
   evolution: {fileID: 0}
   evolutionLevel: 0
   primaryType: 1

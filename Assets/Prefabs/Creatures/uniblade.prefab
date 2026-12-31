@@ -995,6 +995,10 @@ MonoBehaviour:
   slashSpawnPoint: {fileID: 2776472255421863662}
   slashSpawnDelay: 0.15
   slashLifetime: 2
+  particleEffectPrefab: {fileID: 0}
+  particleSpawnPoint: {fileID: 0}
+  particleSpawnDelay: 0
+  particleLifetime: 0
   spinDuration: 0.5
   spinAmount: 450
   spinAxis: {x: 0, y: 1, z: 0}
@@ -1005,6 +1009,19 @@ MonoBehaviour:
   slashAxis: {x: 0, y: 0, z: 1}
   recoveryDuration: 0.25
   stickThrow: {fileID: 0}
+  leftWing: {fileID: 0}
+  rightWing: {fileID: 0}
+  leftWindSpawnPoint: {fileID: 0}
+  rightWindSpawnPoint: {fileID: 0}
+  windCrescentPrefab: {fileID: 0}
+  windLaunchDelay: 0
+  leftWingAxis: {x: 0, y: 0, z: 0}
+  rightWingAxis: {x: 0, y: 0, z: 0}
+  wingSpreadAngle: 0
+  wingFlapAngle: 0
+  wingSpreadDuration: 0
+  wingFlapDuration: 0
+  wingRecoveryDuration: 0
 --- !u!1 &5961087691506941791
 GameObject:
   m_ObjectHideFlags: 0

@@ -713,7 +713,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b749868156b8bd046a8152188b11a62f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8599441132460169583}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b749868156b8bd046a8152188b11a62f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3877835392815276976}
   m_SourcePrefab: {fileID: 100100000, guid: b749868156b8bd046a8152188b11a62f, type: 3}
+--- !u!4 &4115558785253235952 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6879317967835332840, guid: b749868156b8bd046a8152188b11a62f, type: 3}
+  m_PrefabInstance: {fileID: 7378402343102471192}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7057106169650035699 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b749868156b8bd046a8152188b11a62f, type: 3}
@@ -853,3 +861,53 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreatureAnimationController
   animator: {fileID: 9007466168635161704}
+--- !u!114 &3877835392815276976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7684319672074068297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afafc0e0c1039841822f4a32fc80cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureAttack
+  animator: {fileID: 9007466168635161704}
+  attackTrigger: Attack
+  slashEffectPrefab: {fileID: 0}
+  slashSpawnPoint: {fileID: 0}
+  slashSpawnDelay: 0
+  slashLifetime: 0
+  particleEffectPrefab: {fileID: 0}
+  particleSpawnPoint: {fileID: 0}
+  particleSpawnDelay: 0
+  particleLifetime: 0
+  spinDuration: 0
+  spinAmount: 0
+  spinAxis: {x: 0, y: 0, z: 0}
+  jumpHeight: 0
+  jumpDirection: {x: 0, y: 0, z: 0}
+  slashDuration: 0
+  slashAngle: 0
+  slashAxis: {x: 0, y: 0, z: 1}
+  recoveryDuration: 0
+  stickThrow: {fileID: 0}
+  leftWing: {fileID: 0}
+  rightWing: {fileID: 0}
+  leftWindSpawnPoint: {fileID: 9210196503912436611}
+  rightWindSpawnPoint: {fileID: 4115558785253235952}
+  windCrescentPrefab: {fileID: -1246226613634624619, guid: c8824e57403525f45b0e6b2ecb29d393, type: 3}
+  windLaunchDelay: 0.3
+  leftWingAxis: {x: 0, y: 0, z: 0}
+  rightWingAxis: {x: 0, y: 0, z: 0}
+  wingSpreadAngle: 0
+  wingFlapAngle: 0
+  wingSpreadDuration: 0
+  wingFlapDuration: 0
+  wingRecoveryDuration: 0
+--- !u!4 &9210196503912436611 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7371150990093414501, guid: b749868156b8bd046a8152188b11a62f, type: 3}
+  m_PrefabInstance: {fileID: 7378402343102471192}
+  m_PrefabAsset: {fileID: 0}

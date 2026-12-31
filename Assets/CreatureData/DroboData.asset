@@ -35,7 +35,7 @@ MonoBehaviour:
   encounterText:
   - A wild Drobo appeared!
   - It wants to beat you up!
-  experienceReward: 99999
+  experienceReward: 75
   evolution: {fileID: 11400000, guid: 591f0cdc40b420f47982dff178a7edcf, type: 2}
-  evolutionLevel: 2
+  evolutionLevel: 12
   primaryType: 6

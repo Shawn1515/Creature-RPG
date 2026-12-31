@@ -25,6 +25,7 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
     private Transform player;
     private Interactor interactor;
     private TrainerWander trainerWander;
+    private PlayerMovement playerMovement;
 
     private void Start()
     {
@@ -38,6 +39,7 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
 
         player = playerObject.transform;
         interactor = player.Find("player").GetComponent<Interactor>();
+        playerMovement = player.GetComponent<PlayerMovement>();
 
         originalPosition = trainerTransform.position;
         lastPlayerPosition = player.position;
@@ -86,36 +88,49 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (interactor == null) {
+        if (interactor == null)
             return;
-        }
+
         interactor.LockInteraction();
+
+        // Snap player to the ground.
+        playerMovement?.SnapToGround();
+
         FacePlayer();
+
         if (isFinalTrainer && !BossProgressManager.Instance.AllBossesDefeated)
         {
             interactor.UnlockInteraction();
+
             DialogueUI.Instance.StartDialogue(
                 trainer.introDialogue,
                 trainer.trainerName,
                 false
             );
+
             return;
         }
+
         if (defeated)
         {
             interactor.UnlockInteraction();
+
             DialogueUI.Instance.StartDialogue(
                 trainer.defeatDialogue,
                 trainer.trainerName,
                 false
             );
+
             return;
         }
+
         foreach (CreatureInstance creature in party)
         {
             creature.HealFull();
         }
+
         DialogueUI.Instance.SetPendingTrainer(this);
+
         DialogueUI.Instance.StartDialogue(
             trainer.introDialogue,
             trainer.trainerName,
@@ -154,9 +169,7 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
         GenerateRandomParty();
 
         if (trainerWander != null)
-        {
             trainerWander.ResetWandering();
-        }
 
         lastPlayerPosition = player.position;
     }
@@ -226,16 +239,13 @@ public class TrainerEncounter : MonoBehaviour, IInteractable
             creature.HealFull();
         }
 
-        if (player != null) {
+        if (player != null)
             lastPlayerPosition = player.position;
-        }
 
-        if (trainerWander != null) {
+        if (trainerWander != null)
             trainerWander.ResetWandering();
-        }
 
-        if (interactor != null) {
+        if (interactor != null)
             interactor.UnlockInteraction();
-        }
     }
 }

@@ -717,6 +717,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2162735525081230300}
   m_SourcePrefab: {fileID: 100100000, guid: b749868156b8bd046a8152188b11a62f, type: 3}
+--- !u!4 &148292761279094142 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7371150990093414501, guid: b749868156b8bd046a8152188b11a62f, type: 3}
+  m_PrefabInstance: {fileID: 1998118573481644773}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1692183100285972404 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b749868156b8bd046a8152188b11a62f, type: 3}
@@ -876,20 +881,42 @@ MonoBehaviour:
   attackTrigger: Attack
   slashEffectPrefab: {fileID: 0}
   slashSpawnPoint: {fileID: 0}
-  slashSpawnDelay: 0.05
-  slashLifetime: 2
-  spinDuration: 0.6
-  spinAmount: 450
-  spinAxis: {x: 0, y: 1, z: 0}
-  jumpHeight: 1
-  jumpDirection: {x: 0, y: 1, z: 0}
-  slashDuration: 0.3
-  slashAngle: -100
+  slashSpawnDelay: 0
+  slashLifetime: 0
+  particleEffectPrefab: {fileID: 0}
+  particleSpawnPoint: {fileID: 0}
+  particleSpawnDelay: 0
+  particleLifetime: 0
+  spinDuration: 0
+  spinAmount: 0
+  spinAxis: {x: 0, y: 0, z: 0}
+  jumpHeight: 0
+  jumpDirection: {x: 0, y: 0, z: 0}
+  slashDuration: 0
+  slashAngle: 0
   slashAxis: {x: 0, y: 0, z: 1}
-  recoveryDuration: 0.25
+  recoveryDuration: 0
   stickThrow: {fileID: 0}
+  leftWing: {fileID: 0}
+  rightWing: {fileID: 0}
+  leftWindSpawnPoint: {fileID: 148292761279094142}
+  rightWindSpawnPoint: {fileID: 4954664926123807245}
+  windCrescentPrefab: {fileID: -1246226613634624619, guid: c8824e57403525f45b0e6b2ecb29d393, type: 3}
+  windLaunchDelay: 0.3
+  leftWingAxis: {x: 0, y: 0, z: 0}
+  rightWingAxis: {x: 0, y: 0, z: 0}
+  wingSpreadAngle: 0
+  wingFlapAngle: 0
+  wingSpreadDuration: 0
+  wingFlapDuration: 0
+  wingRecoveryDuration: 0
 --- !u!4 &2031131390279857422 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b749868156b8bd046a8152188b11a62f, type: 3}
+  m_PrefabInstance: {fileID: 1998118573481644773}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4954664926123807245 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6879317967835332840, guid: b749868156b8bd046a8152188b11a62f, type: 3}
   m_PrefabInstance: {fileID: 1998118573481644773}
   m_PrefabAsset: {fileID: 0}

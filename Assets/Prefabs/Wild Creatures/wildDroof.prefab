@@ -191,6 +191,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8349781999325269438}
   - component: {fileID: 6990931882319616252}
+  - component: {fileID: 5651427687086990630}
   m_Layer: 0
   m_Name: Visuals
   m_TagString: Untagged
@@ -239,6 +240,52 @@ MonoBehaviour:
   bounceSpeed: 3
   tiltAngle: 0
   tiltSpeed: 0
+  isAttacking: 0
+--- !u!114 &5651427687086990630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 571805862373972138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6afafc0e0c1039841822f4a32fc80cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureAttack
+  animator: {fileID: 0}
+  attackTrigger: Attack
+  slashEffectPrefab: {fileID: 0}
+  slashSpawnPoint: {fileID: 0}
+  slashSpawnDelay: 0
+  slashLifetime: 0
+  particleEffectPrefab: {fileID: 0}
+  particleSpawnPoint: {fileID: 0}
+  particleSpawnDelay: 0
+  particleLifetime: 0
+  spinDuration: 0
+  spinAmount: 0
+  spinAxis: {x: 0, y: 0, z: 0}
+  jumpHeight: 0
+  jumpDirection: {x: 0, y: 0, z: 0}
+  slashDuration: 0.5
+  slashAngle: 50
+  slashAxis: {x: 0, y: 0, z: 1}
+  recoveryDuration: 0.25
+  stickThrow: {fileID: 0}
+  leftWing: {fileID: 0}
+  rightWing: {fileID: 0}
+  leftWindSpawnPoint: {fileID: 0}
+  rightWindSpawnPoint: {fileID: 0}
+  windCrescentPrefab: {fileID: -1246226613634624619, guid: c8824e57403525f45b0e6b2ecb29d393, type: 3}
+  windLaunchDelay: 0.3
+  leftWingAxis: {x: 0, y: 1, z: 0}
+  rightWingAxis: {x: 0, y: 1, z: 0}
+  wingSpreadAngle: 0
+  wingFlapAngle: 60
+  wingSpreadDuration: 0.2
+  wingFlapDuration: 0.1
+  wingRecoveryDuration: 0.3
 --- !u!1 &1048498998905772414
 GameObject:
   m_ObjectHideFlags: 0
