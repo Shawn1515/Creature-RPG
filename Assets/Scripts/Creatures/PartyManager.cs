@@ -8,6 +8,12 @@ public class PartyManager : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
     }
 
@@ -37,11 +43,34 @@ public class PartyManager : MonoBehaviour
 
     public bool AddCreature(CreatureInstance creature)
     {
-        if(party.Count >= 6)
+        if (creature == null || party.Count >= 6)
         {
             return false;
         }
         party.Add(creature);
+        return true;
+    }
+
+    public bool ReplaceParty(List<CreatureInstance> creatures)
+    {
+        if (creatures == null || creatures.Count > 6)
+        {
+            Debug.LogError("PartyManager: Cannot replace party with invalid data.");
+            return false;
+        }
+
+        foreach (CreatureInstance creature in creatures)
+        {
+            if (creature == null || creature.species == null)
+            {
+                Debug.LogError("PartyManager: Restored party contains an invalid creature.");
+                return false;
+            }
+        }
+
+        party.Clear();
+        party.AddRange(creatures);
+        PartyUI.Instance?.RefreshPartySlots();
         return true;
     }
 
@@ -56,6 +85,13 @@ public class PartyManager : MonoBehaviour
 
     public void SwapCreatures(int firstIndex, int secondIndex)
     {
+        if (firstIndex < 0 || firstIndex >= party.Count ||
+            secondIndex < 0 || secondIndex >= party.Count ||
+            firstIndex == secondIndex)
+        {
+            return;
+        }
+
         CreatureInstance oldFollower = null;
 
         foreach (CreatureInstance creature in party)
@@ -122,6 +158,7 @@ public class PartyManager : MonoBehaviour
         {
             creature.HealFull();
         }
-        FollowerManager.Instance.SpawnFollower();
+        if (FollowerManager.Instance != null)
+            FollowerManager.Instance.SpawnFollower();
     }
 }

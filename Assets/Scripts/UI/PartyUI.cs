@@ -191,26 +191,29 @@ public class PartyUI : MonoBehaviour
 
     void UpdateSlots()
     {
-        for(int i = 0; i < PartyManager.Instance.party.Count; i++)
+        for (int i = 0; i < slotButtons.Length; i++)
         {
-            slotButtons[i].interactable = true;
-        }
-        for (int i = 0; i < PartyManager.Instance.party.Count; i++)
-        {
-            TextMeshProUGUI text =
-                slotButtons[i].GetComponentInChildren<TextMeshProUGUI>();
-            
-            CreatureInstance creature =
-                PartyManager.Instance.party[i];
+            bool hasCreature = i < PartyManager.Instance.party.Count;
+            slotButtons[i].interactable = hasCreature;
 
+            TextMeshProUGUI text =
+                slotButtons[i].GetComponentInChildren<TextMeshProUGUI>(true);
+
+            if (text == null)
+                continue;
+
+            if (!hasCreature)
+            {
+                text.text = "";
+                continue;
+            }
+
+            CreatureInstance creature = PartyManager.Instance.party[i];
             text.text =
                 creature.species.creatureName +
-                "\nLv " +
-                creature.level +
-                "\nHP " +
-                creature.currentHP +
-                "/" +
-                creature.MaxHP;
+                "\nLv " + creature.level +
+                "\nHP " + creature.currentHP +
+                "/" + creature.MaxHP;
         }
     }
 

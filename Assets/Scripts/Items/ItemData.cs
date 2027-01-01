@@ -38,4 +38,7 @@ public class ItemData : ScriptableObject
     public float speedBonus = 1f;
     public float healthBonus = 1f;
     public float experienceBonus = 1f;
+
+    [HideInInspector]
+    public string saveID;
 }

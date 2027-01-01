@@ -41729,52 +41729,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7387706064836869012, guid: 8d0f8d245e86d584eab271d69f0258f7, type: 3}
---- !u!1 &1621076695
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1621076697}
-  - component: {fileID: 1621076696}
-  m_Layer: 0
-  m_Name: MoneyManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1621076696
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1621076695}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 860815b69619c1847bdf5cfd0b6c4d82, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MoneyManager
-  moneyText: {fileID: 199558650}
-  money: 0
---- !u!4 &1621076697
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1621076695}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -45.34359, y: -54.35243, z: 2.80276}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1625033556
 GameObject:
   m_ObjectHideFlags: 0
@@ -56323,6 +56277,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2566367345528381124, guid: b55bba13303c6ba4baa3f224452dee79, type: 3}
+      propertyPath: 'dialogueLines.Array.data[0]'
+      value: Welcome to Corala!
+      objectReference: {fileID: 0}
+    - target: {fileID: 2566367345528381124, guid: b55bba13303c6ba4baa3f224452dee79, type: 3}
       propertyPath: 'dialogueLines.Array.data[3]'
       value: I won't be needing these. Take these 10 hats for your journey.
       objectReference: {fileID: 0}
@@ -56413,6 +56371,10 @@ PrefabInstance:
     - target: {fileID: 8767335608795054429, guid: b55bba13303c6ba4baa3f224452dee79, type: 3}
       propertyPath: m_Name
       value: Wise Will
+      objectReference: {fileID: 0}
+    - target: {fileID: 2566367345528381124, guid: b55bba13303c6ba4baa3f224452dee79, type: 3}
+      propertyPath: interactionId
+      value: npc.wise-will.hat-reward.v1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56518,7 +56480,6 @@ SceneRoots:
   - {fileID: 196883048}
   - {fileID: 1023375034}
   - {fileID: 723381948}
-  - {fileID: 1621076697}
   - {fileID: 1110968058}
   - {fileID: 769189205}
   - {fileID: 386223312}

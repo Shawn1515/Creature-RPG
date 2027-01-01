@@ -18,3 +18,11 @@ MonoBehaviour:
   category: 1
   stackable: 1
   maxStack: 99
+  effect: 0
+  effectAmount: 20
+  attackBonus: 1
+  defenseBonus: 1
+  speedBonus: 1
+  healthBonus: 1
+  experienceBonus: 1
+  saveID: ae96c16de89ad9e4f8431bbf5341f762

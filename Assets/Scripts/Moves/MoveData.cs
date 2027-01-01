@@ -10,4 +10,7 @@ public class MoveData : ScriptableObject
 
     public CreatureType moveType;
     public int power = 5;
+
+    [HideInInspector]
+    public string saveID;
 }

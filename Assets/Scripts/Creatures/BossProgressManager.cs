@@ -36,4 +36,28 @@ public class BossProgressManager : MonoBehaviour
             Debug.Log("All four bosses defeated! The final trainer is now challengeable.");
         }
     }
+
+    public bool[] GetDefeatedBosses()
+    {
+        return (bool[])defeatedBosses.Clone();
+    }
+
+    public void LoadBossProgress(bool[] savedBosses)
+    {
+        if (savedBosses == null || savedBosses.Length != 4)
+        {
+            Debug.LogWarning("Invalid saved boss progress.");
+            return;
+        }
+
+        defeatedBosses = (bool[])savedBosses.Clone();
+
+        DefeatedBossCount = 0;
+
+        foreach (bool defeated in defeatedBosses)
+        {
+            if (defeated)
+                DefeatedBossCount++;
+        }
+    }
 }

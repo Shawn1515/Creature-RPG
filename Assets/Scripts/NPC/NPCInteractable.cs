@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.Events;
+
 public class NPCInteractable : MonoBehaviour, IInteractable
 {
     [TextArea]
     public string[] dialogueLines;
     public string NPCName;
+    [Tooltip("Unique, stable ID used to persist this NPC's one-time interaction.")]
+    public string interactionId;
 
     [TextArea]
     public string[] repeatDialogue;
@@ -12,17 +15,32 @@ public class NPCInteractable : MonoBehaviour, IInteractable
     public UnityEvent action;
 
     private bool didAction = false;
-    public void Interact() {
+    public bool HasOneTimeAction =>
+        action != null && action.GetPersistentEventCount() > 0;
+
+    public void Interact()
+    {
         FacePlayer();
-        if(!didAction && action.GetPersistentEventCount() > 0)
+
+        if (SaveManager.Instance != null)
+            didAction =
+                SaveManager.Instance.HasCompletedNPCInteraction(interactionId);
+
+        if (!didAction && HasOneTimeAction)
         {
-            didAction = true;
-            DialogueUI.Instance.SetOnFinished(() => action?.Invoke());
+            DialogueUI.Instance.SetOnFinished(() =>
+            {
+                action.Invoke();
+                didAction = true;
+
+                if (SaveManager.Instance != null)
+                    SaveManager.Instance.MarkNPCInteractionCompleted(interactionId);
+            });
             DialogueUI.Instance.StartDialogue(dialogueLines, NPCName, false);
         }
         else
         {
-            if(repeatDialogue.Length != 0)
+            if (repeatDialogue != null && repeatDialogue.Length != 0)
             {
                 DialogueUI.Instance.StartDialogue(repeatDialogue, NPCName, false);
             }
@@ -33,7 +51,19 @@ public class NPCInteractable : MonoBehaviour, IInteractable
         }
     }
 
-    void FacePlayer() {
+    private void OnValidate()
+    {
+        if (HasOneTimeAction && string.IsNullOrWhiteSpace(interactionId))
+        {
+            Debug.LogWarning(
+                name + ": Assign a unique interaction ID for this one-time interaction.",
+                this
+            );
+        }
+    }
+
+    private void FacePlayer()
+    {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player == null) {
             return;

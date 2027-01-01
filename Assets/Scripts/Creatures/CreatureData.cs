@@ -32,4 +32,7 @@ public class CreatureData : ScriptableObject
 
     [Header("Typing")]
     public CreatureType primaryType;
+
+    [HideInInspector]
+    public string saveID;
 }

@@ -20,3 +20,9 @@ MonoBehaviour:
   maxStack: 99
   effect: 1
   effectAmount: 20
+  attackBonus: 1
+  defenseBonus: 1
+  speedBonus: 1
+  healthBonus: 1
+  experienceBonus: 1
+  saveID: 730c5279d747eb845b483d014f539ae1

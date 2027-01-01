@@ -10,55 +10,96 @@ public class FollowerManager : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
     }
 
     private void Start()
     {
+        if (SaveManager.Instance != null && SaveManager.Instance.IsLoading)
+        {
+            return;
+        }
+
         SpawnFollower();
     }
 
     public void SpawnFollower()
     {
-        if (currentFollower != null)
+        if (PartyManager.Instance == null || player == null)
         {
-            GameObject temp = currentFollower;
-            CreatureInstance leader = PartyManager.Instance.GetActiveCreature();
-
-            GameObject prefab = leader.species.creaturePrefab;
-
-            Physics.Raycast(temp.transform.position + Vector3.up * 50f, Vector3.down, out RaycastHit hit, 200f, LayerMask.GetMask("Ground"));
-            Vector3 pos = hit.point + Vector3.up * leader.species.groundOffset;
-            
-            currentFollower =
-                Instantiate(
-                    prefab,
-                    pos,
-                    Quaternion.identity
-                );
-            FollowerCreature follower =
-                currentFollower.GetComponent<FollowerCreature>();
-            follower.player = player;
-            Destroy(temp);
+            DespawnFollower();
+            Debug.LogError("FollowerManager: Player or PartyManager is missing.");
+            return;
         }
-        else
+
+        CreatureInstance leader = PartyManager.Instance.GetActiveCreature();
+        if (leader == null || leader.species == null)
         {
-            CreatureInstance leader = PartyManager.Instance.GetActiveCreature();
-
-            GameObject prefab = leader.species.creaturePrefab;
-
-            Physics.Raycast(player.position + Vector3.up * 50f, Vector3.down, out RaycastHit hit, 200f, LayerMask.GetMask("Ground"));
-            Vector3 pos = hit.point + Vector3.up * leader.species.groundOffset;
-            
-            currentFollower =
-                Instantiate(
-                    prefab,
-                    pos + Vector3.right * 5f,
-                    Quaternion.identity
-                );
-            FollowerCreature follower =
-                currentFollower.GetComponent<FollowerCreature>();
-            follower.player = player;
+            DespawnFollower();
+            return;
         }
+
+        GameObject prefab = leader.species.creaturePrefab;
+        if (prefab == null)
+        {
+            DespawnFollower();
+            Debug.LogError("FollowerManager: Active creature has no follower prefab.");
+            return;
+        }
+
+        Vector3 spawnOrigin = player.position + Vector3.right * 5f;
+        if (currentFollower != null &&
+            (SaveManager.Instance == null || !SaveManager.Instance.IsLoading))
+        {
+            spawnOrigin = currentFollower.transform.position;
+        }
+
+        Vector3 spawnPosition = spawnOrigin +
+                                Vector3.up * leader.species.groundOffset;
+        int groundMask = LayerMask.GetMask("Ground");
+        if (Physics.Raycast(
+                spawnOrigin + Vector3.up * 50f,
+                Vector3.down,
+                out RaycastHit hit,
+                200f,
+                groundMask))
+        {
+            spawnPosition = hit.point +
+                            Vector3.up * leader.species.groundOffset;
+        }
+
+        DespawnFollower();
+        currentFollower = Instantiate(
+            prefab,
+            spawnPosition,
+            Quaternion.identity
+        );
+
+        FollowerCreature follower =
+            currentFollower.GetComponent<FollowerCreature>();
+        if (follower == null)
+        {
+            Debug.LogError("FollowerManager: Follower prefab has no FollowerCreature component.");
+            DespawnFollower();
+            return;
+        }
+
+        follower.player = player;
+    }
+
+    public void DespawnFollower()
+    {
+        if (currentFollower == null)
+            return;
+
+        currentFollower.SetActive(false);
+        Destroy(currentFollower);
+        currentFollower = null;
     }
 }

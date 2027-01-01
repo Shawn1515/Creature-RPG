@@ -9,6 +9,9 @@ public class SkyManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        RenderSettings.skybox.SetFloat("_Rotation", Time.time * skySpeed);
+        if(GameManager.Instance.GetState() != GameState.Party)
+        {
+            RenderSettings.skybox.SetFloat("_Rotation", Time.time * skySpeed);
+        }
     }
 }
